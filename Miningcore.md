@@ -285,15 +285,11 @@ CREATE TABLE minerstats
 
 CREATE INDEX IDX_MINERSTATS_POOL_CREATED on minerstats(poolid, created);
 CREATE INDEX IDX_MINERSTATS_POOL_MINER_CREATED on minerstats(poolid, miner, created);
-CREATE INDEX IDX_MINERSTATS_POOL_MINER_WORKER_CREATED_HASHRATE on minerstats(poolid,miner,worker,created desc,hashrate);</code></pre>
-                            </p>
-                        </li>
+CREATE INDEX IDX_MINERSTATS_POOL_MINER_WORKER_CREATED_HASHRATE on minerstats(poolid,miner,worker,created desc,hashrate);</code></pre></p></li>
                     </ol>
-                    <br />
-
-                </li>
+&nbsp;
                 <li>
-                    <p>
+                    <p>test
                         Now we are able to test run our miningcore instance. Hop back on over to your terminal session and run the following:
                         <pre><code>sudo docker run --rm --network host -v /data/.miningcore/coins.json:/app/coins.json -v /data/.miningcore/config.json:/app/config.json miningcore</code></pre>
                         You should see a message that there are No Pools Enabled. This is because we haven't set up any coins yet (we will do that in the next guide), but now lets set it up so it will auto start itself.
